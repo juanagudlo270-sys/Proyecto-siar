@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | SIAR</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="reg.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <a href="ni iedea de como se llama .html" class="btn-back">
+            ← Volver al Iniciok
+        </a>
+
+        <div class="logo">
+            SIAR
+        </div>
+
+        <div class="logo-sub">
+            AJUSTES RAZONABLES
+        </div>
+
+    </div>
+
+    <div class="main">
+
+        <div class="top-title">
+
+            <div>
+                <div class="panel-title">
+                    Registro de Usuarios
+                </div>
+
+                <div class="subtext">
+                    Sistema Individual de Ajustes Razonables
+                </div>
+            </div>
+
+        </div>
+
+        <div class="line"></div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-8">
+
+                <div class="card-custom">
+
+                    <div class="section-title">
+                        Crear Nueva Cuenta
+                    </div>
+
+                    <form id="registerForm">
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Rol
+                                </label>
+
+                                <select id="rol" class="form-select" required>
+                                    <option value="">
+                                        Seleccione...
+                                    </option>
+
+                                    <option value="Administrador">
+                                        Administrador
+                                    </option>
+
+                                    <option value="Docente">
+                                        Docente
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Número de Identificación
+                                </label>
+
+                                <input type="text" id="identificacion" class="form-control" required>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Nombre Completo
+                            </label>
+
+                            <input type="text" id="nombre" class="form-control" required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Correo Electrónico
+                            </label>
+
+                            <input type="email" id="correo" class="form-control" required>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Contraseña
+                                </label>
+
+                                <input type="password" id="password" class="form-control" required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label">
+                                    Confirmar Contraseña
+                                </label>
+
+                                <input type="password" id="confirmPassword" class="form-control" required>
+
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="btn-save">
+                            Registrar Usuario
+                        </button>
+
+                    </form>
+
+                    <div id="mensaje"></div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="card-custom">
+
+                    <div class="section-title">
+                        Roles del Sistema
+                    </div>
+
+                    <div class="follow-card">
+
+                        <span class="badge-admin">
+                            Administrador
+                        </span>
+
+                        <p class="mt-2 mb-0">
+                            Acceso completo al sistema,
+                            gestión de usuarios,
+                            configuración y reportes.
+                        </p>
+
+                    </div>
+
+                    <div class="follow-card">
+
+                        <span class="badge-docente">
+                            Docente
+                        </span>
+
+                        <p class="mt-2 mb-0">
+                            Gestión académica,
+                            seguimientos y consulta
+                            de información.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="javareg.js"></script>
+
+</body>
+
+</html>

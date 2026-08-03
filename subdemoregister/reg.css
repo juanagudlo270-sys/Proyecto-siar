@@ -1,0 +1,176 @@
+
+*{
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f6f8;
+    margin:0;
+}
+
+.sidebar{
+    width:245px;
+    height:100vh;
+    background:#26384d;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:20px;
+    color:white;
+}
+
+.btn-back{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    background:#3498db;
+    border-radius:8px;
+    padding:10px;
+    color:white;
+    font-weight:500;
+    margin-bottom:25px;
+}
+
+.btn-back:hover{
+    color:white;
+    opacity:.95;
+}
+
+.logo{
+    font-size:40px;
+    font-weight:700;
+    color:#16d6c1;
+    line-height:1;
+}
+
+.logo-sub{
+    font-size:12px;
+    letter-spacing:1px;
+    color:#bfc7d1;
+}
+
+.main{
+    margin-left:245px;
+    padding:35px;
+}
+
+.panel-title{
+    font-size:42px;
+    font-weight:700;
+    color:#243447;
+}
+
+.subtext{
+    color:#666;
+    font-size:18px;
+}
+
+.line{
+    border-top:1px solid #ddd;
+    margin:20px 0 30px;
+}
+
+.card-custom{
+    background:white;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 2px 8px rgba(0,0,0,.05);
+    height:100%;
+}
+
+.section-title{
+    font-size:22px;
+    font-weight:700;
+    color:#243447;
+    margin-bottom:25px;
+    position:relative;
+}
+
+.section-title::after{
+    content:'';
+    width:50px;
+    height:4px;
+    background:#18c2ae;
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    border-radius:10px;
+}
+
+.form-control,
+.form-select{
+    border-radius:10px;
+    border:1px solid #dfe6e9;
+    padding:12px;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:#18c2ae;
+    box-shadow:0 0 0 .2rem rgba(24,194,174,.15);
+}
+
+.btn-save{
+    background:#18c2ae;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    color:white;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-save:hover{
+    transform:translateY(-2px);
+}
+
+.follow-card{
+    border:1px solid #e5e5e5;
+    border-radius:8px;
+    padding:15px;
+    background:#fafafa;
+    margin-bottom:15px;
+}
+
+.badge-admin{
+    background:#fff0d9;
+    color:#d68910;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.badge-docente{
+    background:#dff4ff;
+    color:#2980b9;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.success{
+    margin-top:20px;
+    color:#27ae60;
+    font-weight:600;
+}
+
+.error{
+    margin-top:20px;
+    color:#e74c3c;
+    font-weight:600;
+}
+
+@media(max-width:768px){
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+    .main{
+        margin-left:0;
+    }
+
+}
+

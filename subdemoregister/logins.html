@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIAR - Sistema Individual de Ajustes Razonables</title>
+    <style>
+        :root {
+            --azul: #2c3e50;
+            --verde: #18bc9c;
+            --gris: #f4f6f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Segoe UI, sans-serif;
+        }
+
+        body {
+            background: var(--gris);
+        }
+
+        #login {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-card {
+            width: 450px;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, .1);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo h1 {
+            color: var(--azul);
+            font-size: 42px;
+        }
+
+        .linea {
+            width: 80px;
+            height: 4px;
+            background: var(--verde);
+            margin: 10px auto;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--azul);
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: var(--verde);
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #panel {
+            display: none;
+        }
+
+        .header {
+            background: var(--azul);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header button {
+            width: auto;
+            padding: 10px 20px;
+        }
+
+        .contenido {
+            padding: 20px;
+        }
+
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card,
+        .form-registro,
+        .tabla {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, .08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: var(--azul);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section id="login">
+        <div class="login-card">
+            <div class="logo">
+                <h1>SIAR</h1>
+                <p>Sistema Individual de Ajustes Razonables</p>
+                <div class="linea"></div>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Rol</label>
+                    <select id="rol">
+                        <option value="">Seleccione</option>
+                        <option value="docente">Docente</option>
+                        <option value="coordinador">Coordinador</option>
+                        <option value="rector">Rector</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Correo</label>
+                    <input type="email" id="correo">
+                </div>
+
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="clave">
+                </div>
+
+                <button type="submit">Ingresar</button>
+            </form>
+
+            <div id="mensaje"></div>
+            <br>
+            <h4>Usuarios de prueba</h4>
+            <p>Docente: docente@sena.edu.co | 123</p>
+            <p>Coordinador: coordinador@sena.edu.co | 123</p>
+            <p>Rector: rector@sena.edu.co | 123</p>
+        </div>
+    </section>
+
+    <section id="panel">
+        <div class="header">
+            <div>
+                <h2>SIAR</h2>
+                <p id="tituloRol"></p>
+            </div>
+            <button onclick="cerrarSesion()">Cerrar Sesión</button>
+        </div>
+
+        <div class="contenido">
+
+            <div class="tarjetas">
+                <div class="card">
+                    <h3 id="cantidadEstudiantes">10</h3>
+                    <p>Estudiantes Registrados</p>
+                </div>
+                <div class="card">
+                    <h3>8</h3>
+                    <p>PIAR Activos</p>
+                </div>
+                <div class="card">
+                    <h3>25</h3>
+                    <p>Seguimientos Realizados</p>
+                </div>
+            </div>
+
+            <div class="form-registro">
+                <h2>Registro de Estudiantes</h2>
+
+                <input type="text" id="nombre" placeholder="Nombre del estudiante"><br><br>
+                <input type="text" id="documento" placeholder="Documento"><br><br>
+
+                <select id="diagnostico">
+                    <option value="">Seleccione una condición</option>
+                    <option>TDAH</option>
+                    <option>TEA Nivel 1</option>
+                    <option>Discapacidad Auditiva Leve</option>
+                    <option>Discapacidad Visual Parcial</option>
+                    <option>Discapacidad Motora</option>
+                    <option>Discapacidad Intelectual Leve</option>
+                    <option>Trastorno del Lenguaje</option>
+                    <option>Dificultades de Aprendizaje</option>
+                </select><br><br>
+
+                <button onclick="registrar()">Registrar Estudiante</button>
+            </div>
+
+            <div class="tabla">
+                <h2>Registros</h2><br>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Documento</th>
+                            <th>Diagnóstico</th>
+                            <th>Curso</th>
+                            <th>Estado PIAR</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaRegistros">
+                        <tr>
+                            <td>Juan Esteban Pérez</td>
+                            <td>1034567890</td>
+                            <td>TDAH</td>
+                            <td>5°A</td>
+                            <td>Activo</td>
+                        </tr>
+                        <tr>
+                            <td>María Camila Gómez</td>
+                            <td>1023456789</td>
+                            <td>Discapacidad Auditiva Leve</td>
+                            <td>4°B</td>
+                            <td>Activo</td>
+                        </tr>
+                        <tr>
+                            <td>Santiago Rodríguez</td>
+                            <td>1045678901</td>
+                            <td>TEA Nivel 1</td>
+                            <td>6°A</td>
+                            <td>Activo</td>
+                        </tr>
+                        <tr>
+                            <td>Valentina Martínez</td>
+                            <td>1056789012</td>
+                            <td>Discapacidad Visual Parcial</td>
+                            <td>3°C</td>
+                            <td>Activo</td>
+                        </tr>
+                        <tr>
+                            <td>Samuel Hernández</td>
+                            <td>1067890123</td>
+                            <td>Dificultades de Aprendizaje</td>
+                            <td>5°B</td>
+                            <td>Activo</td>
+                        </tr>
+                        <tr>
+                            <td>Isabella Torres</td>
+                            <td>1078901234</td>
+                            <td>TDAH</td>
+                            <td>4°A</td>
+                            <td>Activo</td>
+                        </tr>
+                        <tr>
+                            <td>Daniel Castro</td>
+                            <td>1089012345</td>
+                            <td>Discapacidad Intelectual Leve</td>
+                            <td>7°A</td>
+                            <td>En Seguimiento</td>
+                        </tr>
+                        <tr>
+                            <td>Sofía Ramírez</td>
+                            <td>1090123456</td>
+                            <td>Trastorno del Lenguaje</td>
+                            <td>3°A</td>
+                            <td>Activo</td>
+                        </tr>
+                        <tr>
+                            <td>Mateo Vargas</td>
+                            <td>1101234567</td>
+                            <td>TEA Nivel 1</td>
+                            <td>6°B</td>
+                            <td>Activo</td>
+                        </tr>
+                        <tr>
+                            <td>Laura Fernández</td>
+                            <td>1112345678</td>
+                            <td>Discapacidad Motora</td>
+                            <td>5°C</td>
+                            <td>En Seguimiento</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let contador = 10;
+
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            let rol = document.getElementById("rol").value;
+            let correo = document.getElementById("correo").value;
+            let clave = document.getElementById("clave").value;
+
+            if ((rol === "docente" && correo === "docente@sena.edu.co" && clave === "123") ||
+                (rol === "coordinador" && correo === "coordinador@sena.edu.co" && clave === "123") ||
+                (rol === "rector" && correo === "rector@sena.edu.co" && clave === "123")) {
+                document.getElementById("login").style.display = "none";
+                document.getElementById("panel").style.display = "block";
+                document.getElementById("tituloRol").innerHTML = "Panel del " + rol.charAt(0).toUpperCase() + rol.slice(1);
+            } else {
+                document.getElementById("mensaje").innerHTML = "Credenciales incorrectas";
+            }
+        });
+
+        function registrar() {
+            let nombre = document.getElementById("nombre").value;
+            let documento = document.getElementById("documento").value;
+            let diagnostico = document.getElementById("diagnostico").value;
+            if (!nombre || !documento || !diagnostico) return;
+
+            document.getElementById("tablaRegistros").innerHTML +=
+                `<tr><td>${nombre}</td><td>${documento}</td><td>${diagnostico}</td><td>Nuevo</td><td>Activo</td></tr>`;
+            contador++;
+            document.getElementById("cantidadEstudiantes").innerHTML = contador;
+        }
+
+        function cerrarSesion() {
+            document.getElementById("panel").style.display = "none";
+            document.getElementById("login").style.display = "flex";
+        }
+    </script>
+</body>
+
+</html>
